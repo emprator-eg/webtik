@@ -1,0 +1,32 @@
+name: apply-payload
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_payload/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply site payload
+        run: |
+          set -e
+          if [ ! -f _payload/READY ]; then
+            echo "payload not ready yet"
+            exit 0
+          fi
+          cat _payload/part-*.b64 | base64 -d > /tmp/site.tar.gz
+          tar -xzf /tmp/site.tar.gz -C .
+          rm -rf _payload
+          git config user.name "webtik-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply Web Tik site payload" || echo "nothing to commit"
+          git push
