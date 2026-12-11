@@ -219,6 +219,7 @@ a.stat:hover{background:rgba(139,107,255,.2);border-color:rgba(156,140,255,.5);t
 .cline:hover{border-color:rgba(184,166,255,.55);transform:translateY(-2px);box-shadow:0 16px 40px rgba(76,54,180,.3)}
 .cline .ci{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:rgba(139,107,255,.18);
   border:1px solid rgba(156,140,255,.25);display:grid;place-items:center;font-size:19px}
+.cline>span:last-child{flex:1;min-width:0;text-align:start}
 .cline b{display:block;font-size:14.5px;color:#fff}
 .cline span{font-size:12.8px;color:var(--muted)}
 form.cform{display:grid;gap:12px}
