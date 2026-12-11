@@ -250,3 +250,16 @@ form.cform{display:grid;gap:12px}
   .hero-visual,.phero-img{width:78%;opacity:.4;inset-inline-end:-16%;top:-6%}
 }
 @media(min-width:861px){.svc .ico{transition:transform .2s ease}.svc:hover .ico{transform:scale(1.06)}}
+
+/* ---- hero grid + banner fixes ---- */
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
+.hero-copy{min-width:0}
+.hero-art img{width:100%;height:auto;border-radius:22px;border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.rail-hint{display:none}
+.banner{width:100%;height:auto;border-radius:22px;display:block;box-shadow:var(--shadow);border:1px solid var(--line)}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .hero-art{order:2;max-width:560px}
+  .hero-art img{border-radius:18px}
+}
