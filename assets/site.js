@@ -48,6 +48,10 @@
       }
     };
 
+    ["pointerdown","mousedown","touchstart"].forEach(function(t){
+      btn.addEventListener(t, function(e){ e.stopPropagation(); }, {passive:true});
+    });
+
     var make = function () {
       audio = new Audio(window.WIBTIK_AUDIO.src);
       audio.preload = "auto";
@@ -60,7 +64,9 @@
       });
     };
 
-    btn.addEventListener("click", function () {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
       if (audio) {
         if (audio.paused) { audio.play(); } else { audio.pause(); }
         paint();
